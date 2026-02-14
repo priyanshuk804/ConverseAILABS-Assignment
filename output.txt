@@ -1,0 +1,31 @@
+# Task 1: Login
+$ curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"pap200493@gmail.com","password":"password123"}'
+{"message":"OTP sent","loginSessionId":"n73tnb"}
+
+# [OTP Log from Server]
+# [OTP] Session n73tnb generated. OTP: 638188
+
+# Task 2: Verify OTP
+$ curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"n73tnb","otp":"638188"}'
+{"message":"OTP verified","sessionId":"n73tnb"}
+
+# Task 3: Get Token
+$ curl -b cookies.txt -X POST http://localhost:3000/auth/token
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhcDIwMDQ5M0BnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJuNzN0bmIiLCJpYXQiOjE3NzEwNjMxNDAsImV4cCI6MTc3MTA2NDA0MH0.7_yOnV42kH3pXh9v08_O02X3O9X3O9X3O9X3O9X3O9X3B1rZHQSE3pXRPR8zsI2uNQB","expires_in":900}
+
+# Task 4: Fix Protected Route Access
+$ curl -H "Authorization: Bearer <jwt>" http://localhost:3000/protected
+{
+    "message": "Access granted",
+    "user": {
+        "email": "pap200493@gmail.com",
+        "sessionId": "n73tnb",
+        "iat": 1771063140,
+        "exp": 1771064040
+    },
+    "success_flag": "FLAG-cGFwMjAwNDkzQGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
